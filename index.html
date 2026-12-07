@@ -163,6 +163,27 @@ dialog[open] .lbc{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .lbn button:hover{background:#A5C8D6;color:#1B2631;border-color:#A5C8D6}
 @media (max-width:900px){.stair{grid-template-columns:1fr}.stp{height:auto;min-height:7rem}.stp:hover,.stp:focus-visible{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){dialog[open] .lbc{animation:none}.stp{transition:none}}
+
+/* Portfolio AI Advocate Widget (Palette-matched to #1B2631 & #A5C8D6) */
+#ai-fab{position:fixed;bottom:24px;right:24px;z-index:9999;background:#1B2631;color:#F0F4F8;border:1.5px solid #A5C8D6;border-radius:999px;padding:12px 20px;font:500 14px/1 Outfit,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.35);transition:transform .2s,background .2s,color .2s}
+#ai-fab:hover{transform:translateY(-2px);background:#A5C8D6;color:#1B2631}
+#ai-box{display:none;position:fixed;bottom:80px;right:24px;z-index:9999;width:365px;max-width:calc(100vw - 32px);background:#F0F4F8;color:#1B2631;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid #C6D3D4;overflow:hidden;font-family:Outfit,system-ui,sans-serif}
+#ai-head{background:#1B2631;color:#F0F4F8;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #34434e}
+#ai-head strong{font-size:14.5px;font-weight:500;display:block}
+#ai-head span{font-size:11.5px;color:#A5C8D6}
+#ai-close{background:none;border:none;color:#F0F4F8;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+#ai-close:hover{color:#A5C8D6}
+#ai-msgs{height:285px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.45;background:#F0F4F8}
+.msg-bot,.msg-usr{padding:10px 13px;border-radius:14px;max-width:86%;word-wrap:break-word;white-space:pre-line}
+.msg-bot{background:#ffffff;color:#1B2631;border:1px solid #D9E4E0;align-self:flex-start}
+.msg-usr{background:#1B2631;color:#F0F4F8;align-self:flex-end}
+#ai-chips{padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;background:#F0F4F8;border-top:1px solid #D9E4E0}
+.ai-chip{background:#D9E4E0;color:#1B2631;border:1px solid #B7C5C8;border-radius:999px;padding:5px 11px;font:500 11.5px/1.2 Outfit,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.ai-chip:hover{background:#1B2631;color:#F0F4F8;border-color:#1B2631}
+#ai-form{display:flex;border-top:1px solid #C6D3D4;background:#ffffff}
+#ai-input{flex:1;border:none;padding:12px;font:400 13.5px Outfit,system-ui,sans-serif;color:#1B2631;background:#ffffff;outline:none}
+#ai-send{background:#1B2631;color:#A5C8D6;border:none;padding:0 16px;font:500 13.5px Outfit,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+#ai-send:hover{background:#A5C8D6;color:#1B2631}
 </style>
 </head>
 <body>
@@ -232,7 +253,6 @@ dialog[open] .lbc{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 <a class="wc" href="https://app.notion.com/p/Teardown-Microsoft-Azure-Cost-Management-FinOps-UX-and-the-Savings-vs-Revenue-Tension-CloudGuard-8b0ddba2fcb1827d89d08148ef1185c3" target="_blank" rel="noopener"><div class="art"><img src="assets/covers/azure.webp" alt="Teardown: Microsoft Azure Cost Management and CloudGuard FinOps" width="1100" height="440" loading="lazy"></div><span class="tag">Teardown</span><h3>Azure Cost Management</h3><p>FinOps UX and the tension between helping customers save and cloud revenue.</p><span class="go">Read the teardown</span></a>
 </div>
 <div class="sec-h" style="margin-top:5rem"><div><span class="lab">— Thinking in public</span><h2>Writing.</h2></div><p>Articles on enterprise AI and platform architecture.</p></div>
-<!-- TODO: confirm the full title of the first article -->
 <div class="cards c2">
 <a class="wc" href="https://www.linkedin.com/pulse/responsible-ai-architecture-moving-from-policy-documents-meher-rvqaf" target="_blank" rel="noopener"><div class="art"><img src="assets/covers/responsible-ai.webp" alt="Responsible AI by Architecture: a TPM governance blueprint" width="1100" height="440" loading="lazy"></div><span class="tag">LinkedIn article</span><h3>Responsible AI by Architecture</h3><p>A TPM governance blueprint for turning AI policy into working controls.</p><span class="go">Read on LinkedIn</span></a>
 <a class="wc" href="https://www.linkedin.com/pulse/enterprise-ai-doesnt-fail-model-fails-foundation-anil-kumar-meher-kr57f" target="_blank" rel="noopener"><div class="art"><img src="assets/covers/sapai.webp" alt="SAP + AI: smarter systems, greater possibilities" width="1100" height="440" loading="lazy"></div><span class="tag">LinkedIn article</span><h3>Enterprise AI doesn’t fail at the model</h3><p>It fails at the foundation: why platform readiness decides AI outcomes.</p><span class="go">Read on LinkedIn</span></a>
@@ -286,6 +306,31 @@ dialog[open] .lbc{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 
 <dialog class="lb" id="lb" aria-label="Role details"><div class="lbc"><button class="lbx" type="button" aria-label="Close">×</button><div class="dc"></div><div class="lbn"><button type="button" data-d="-1">← Earlier role</button><span class="cnt"></span><button type="button" data-d="1">Later role →</button></div></div></dialog>
 
+<!-- Portfolio AI Advocate Widget -->
+<button id="ai-fab" type="button" aria-label="Ask Anil's AI Assistant">Ask Anil's AI</button>
+
+<div id="ai-box" role="dialog" aria-label="Anil's Portfolio AI Assistant">
+  <div id="ai-head">
+    <div>
+      <strong>Anil's Portfolio AI</strong>
+      <span>Grounded in verified career &amp; project data</span>
+    </div>
+    <button id="ai-close" type="button" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="ai-msgs">
+    <div class="msg-bot">Hi! I'm Anil's AI advocate. Ask me about his 10 years in enterprise platform architecture, his IIT Roorkee AI PM work, or his FinOps and S/4HANA case studies.</div>
+  </div>
+  <div id="ai-chips">
+    <button class="ai-chip" type="button" data-q="Why hire Anil as a Platform PM?">Why hire Anil?</button>
+    <button class="ai-chip" type="button" data-q="Summarize Anil's measurable business impact.">Key impact metrics</button>
+    <button class="ai-chip" type="button" data-q="Tell me about his AI and FinOps prototypes.">AI &amp; FinOps prototypes</button>
+  </div>
+  <form id="ai-form">
+    <input id="ai-input" type="text" maxlength="400" placeholder="Ask about Anil's experience..." required>
+    <button id="ai-send" type="submit">Send</button>
+  </form>
+</div>
+
 <!-- Private visitor analytics (GoatCounter, free): create a site at goatcounter.com, replace YOURCODE, then uncomment.
 <script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 -->
@@ -317,6 +362,62 @@ d.querySelector('.lbx').addEventListener('click',function(){d.close()});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(c-1);if(e.key==='ArrowRight')go(c+1)});
 })();
 </script>
+<script>
+(function(){
   const WORKER_URL = "https://anil-portfolio-agent.anilmeher1.workers.dev";
+  const fab = document.getElementById("ai-fab");
+  const box = document.getElementById("ai-box");
+  const closeBtn = document.getElementById("ai-close");
+  const msgs = document.getElementById("ai-msgs");
+  const form = document.getElementById("ai-form");
+  const input = document.getElementById("ai-input");
+  const history = [];
+
+  fab.onclick = () => {
+    const isOpen = box.style.display === "block";
+    box.style.display = isOpen ? "none" : "block";
+    if (!isOpen) input.focus();
+  };
+  closeBtn.onclick = () => { box.style.display = "none"; };
+
+  function appendMsg(text, cls) {
+    const div = document.createElement("div");
+    div.className = cls;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  async function sendQuestion(question) {
+    appendMsg(question, "msg-usr");
+    const loading = appendMsg("Thinking...", "msg-bot");
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question, history }),
+      });
+      const data = await res.json();
+      loading.textContent = data.reply;
+      history.push({ role: "user", text: question }, { role: "assistant", text: data.reply });
+    } catch {
+      loading.textContent = "Unable to reach the assistant right now. Email Anil at anilmeher1@gmail.com.";
+    }
+  }
+
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = "";
+    sendQuestion(q);
+  };
+
+  document.querySelectorAll(".ai-chip").forEach((btn) => {
+    btn.onclick = () => sendQuestion(btn.dataset.q);
+  });
+})();
+</script>
 </body>
 </html>
